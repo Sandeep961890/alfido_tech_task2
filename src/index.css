@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  font-family: 'Segoe UI Variable', 'Inter', 'Segoe UI', 'Aptos', system-ui, sans-serif;
+  --app-bg: #f8fafc;
+  --app-bg-accent-1: rgba(56, 189, 248, 0.16);
+  --app-bg-accent-2: rgba(99, 102, 241, 0.12);
+  --app-bg-accent-3: rgba(236, 72, 153, 0.08);
+  --surface: rgba(255, 255, 255, 0.76);
+  --surface-strong: rgba(255, 255, 255, 0.93);
+  --surface-soft: rgba(255, 255, 255, 0.6);
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --muted: #475569;
+  --muted-strong: #334155;
+  --accent: #0891b2;
+  --accent-strong: #0e7490;
+  --accent-soft: rgba(8, 145, 178, 0.16);
+  --accent-neon: rgba(34, 211, 238, 0.32);
+  --accent-pink: rgba(236, 72, 153, 0.18);
+  --on-accent: #f8fafc;
+  --shadow: rgba(15, 23, 42, 0.12);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --app-bg: #020617;
+  --app-bg-accent-1: rgba(56, 189, 248, 0.26);
+  --app-bg-accent-2: rgba(59, 130, 246, 0.2);
+  --app-bg-accent-3: rgba(236, 72, 153, 0.1);
+  --surface: rgba(15, 23, 42, 0.66);
+  --surface-strong: rgba(15, 23, 42, 0.92);
+  --surface-soft: rgba(15, 23, 42, 0.52);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --muted-strong: #cbd5e1;
+  --accent: #22d3ee;
+  --accent-strong: #06b6d4;
+  --accent-soft: rgba(34, 211, 238, 0.16);
+  --accent-neon: rgba(34, 211, 238, 0.42);
+  --accent-pink: rgba(236, 72, 153, 0.2);
+  --on-accent: #020617;
+  --shadow: rgba(2, 6, 23, 0.36);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 10%, var(--app-bg-accent-3), transparent 22%),
+    radial-gradient(circle at top, var(--app-bg-accent-1), transparent 28%),
+    radial-gradient(circle at 80% 18%, var(--app-bg-accent-2), transparent 24%),
+    linear-gradient(180deg, var(--app-bg) 0%, color-mix(in srgb, var(--app-bg) 82%, #0f172a 18%) 45%, color-mix(in srgb, var(--app-bg) 74%, #111827 26%) 100%);
+  color: var(--text);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--on-accent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.glass-panel {
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--surface-strong) 88%, transparent) 0%, color-mix(in srgb, var(--surface) 92%, transparent) 100%);
+  box-shadow:
+    0 24px 80px var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.premium-button {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #a855f7 45%));
+  box-shadow:
+    0 12px 30px var(--accent-soft),
+    0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.premium-glow {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 18px 50px var(--accent-soft),
+    0 0 50px var(--accent-neon);
+}
+
+.neon-accent {
+  background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 45%, #a855f7 75%, #f472b6 100%);
+}
+
+@keyframes weather-rain-fall {
+  0% {
+    transform: translateY(-12vh) skewX(-10deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(120vh) skewX(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes weather-snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(24px, 120vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes weather-cloud-drift {
+  0% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(8px);
+  }
+
+  100% {
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes weather-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.weather-rain-line {
+  animation: weather-rain-fall linear infinite;
+}
+
+.weather-snowflake {
+  animation: weather-snow-fall linear infinite;
+}
+
+.weather-cloud-glow {
+  animation: weather-cloud-drift 12s ease-in-out infinite;
+}
+
+.weather-soft-pulse {
+  animation: weather-soft-pulse 8s ease-in-out infinite;
+}
